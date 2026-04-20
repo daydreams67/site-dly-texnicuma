@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приемная комиссия — ГТ (ф) ФГБОУ ВО ДонГУ</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #1a5276;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-logo {
+            width: 150px; 
+            height: 150px;
+            object-fit: contain;
+            border-radius: 50%; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border: 4px solid #fff;
+            background-color: white;
+        }
+
+        header h1 { margin: 0; font-size: 22px; text-transform: uppercase; }
+        header p { margin: 5px 0 0; font-size: 16px; color: #d1d9e0; }
+
+        nav {
+            background: #2471a3;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid #1a5276;
+        }
+
+        .tab-button {
+            background: none;
+            border: none;
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .tab-button:hover { background: #2980b9; }
+        .tab-button.active { background: #ffffff; color: #1a5276; }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            flex: 1;
+        }
+
+        .tab-content { display: none; animation: fadeIn 0.4s ease; }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 { color: #1a5276; border-bottom: 2px solid #3498db; padding-bottom: 10px; margin-top: 0; }
+        
+        .welcome-box {
+            background: #eef7fd;
+            border-left: 5px solid #3498db;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .table-container { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 14px; }
+        th, td { border: 1px solid #dee2e6; padding: 12px; text-align: center; }
+        td.text-left { text-align: left; }
+        th { background: #f8f9fa; color: #1a5276; font-weight: bold; }
+        tr:nth-child(even) { background-color: #fcfcfc; }
+        
+        .contact-card {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 5px;
+            line-height: 1.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #2c3e50;
+            color: #bdc3c7;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="logo.png" alt="Логотип ГТ ДонГУ" class="header-logo">
+    <div>
+        <h1>ГТ (ф) ФГБОУ ВО «ДонГУ»</h1>
+        <p>Приёмная кампания</p>
+    </div>
+</header>
+
+<nav>
+    <button class="tab-button active" onclick="openTab(event, 'main')">Главная</button>
+    <button class="tab-button" onclick="openTab(event, 'campaign')">Приёмная кампания</button>
+    <button class="tab-button" onclick="openTab(event, 'specialties')">Специальности</button>
+    <button class="tab-button" onclick="openTab(event, 'documents')">Документы</button>
+    <button class="tab-button" onclick="openTab(event, 'deadlines')">Сроки подачи</button>
+    <button class="tab-button" onclick="openTab(event, 'contacts')">Контакты</button>
+</nav>
+
+<div class="container">
+    
+    <div id="main" class="tab-content active">
+        <h2>Добро пожаловать!</h2>
+        <div class="welcome-box">
+            <strong>Уважаемые абитуриенты и их родители!</strong><br>
+            Приемная комиссия Горловского техникума (филиала) ФГБОУ ВО «ДонГУ» приглашает вас получить качественное профессиональное образование. 
+        </div>
+        <p>Мы предлагаем широкий спектр специальностей, востребованных на современном рынке труда. Наша цель — подготовить высококлассных специалистов, готовых к решению сложных профессиональных задач.</p>
+    </div>
+
+    <div id="campaign" class="tab-content">
+        <h2>Приёмная кампания 2026</h2>
+        <p style="text-align: center; color: #666;">Количество мест для приема на обучение (контрольные цифры приема)</p>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Наименование специальности</th>
+                        <th>Бюджетные места</th>
+                        <th>Контракт (платное)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="text-left">Информационные системы и программирование</td><td>50</td><td>15</td></tr>
+                    <tr><td class="text-left">Защита в чрезвычайных ситуациях (9 кл.)</td><td>25</td><td>10</td></tr>
+                    <tr><td class="text-left">Защита в чрезвычайных ситуациях (11 кл.)</td><td>15</td><td>5</td></tr>
+                    <tr><td class="text-left">Операционная деятельность в логистике</td><td>25</td><td>5</td></tr>
+                    <tr><td class="text-left">Экономика и бухгалтерский учет</td><td>20</td><td>20</td></tr>
+                    <tr><td class="text-left">Обеспечение информационной безопасности</td><td>15</td><td>10</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="specialties" class="tab-content">
+        <h2>Направления подготовки (Специальности)</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Код</th>
+                        <th>Наименование специальности</th>
+                        <th>Срок обучения</th>
+                        <th>Форма обучения</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>38.02.03</td><td class="text-left">Операционная деятельность в логистике</td><td>2 г. 10 мес.</td><td>Очная</td></tr>
+                    <tr><td>09.02.07</td><td class="text-left">Информационные системы и программирование</td><td>3 г. 10 мес.</td><td>Очная</td></tr>
+                    <tr><td>20.02.02</td><td class="text-left">Защита в чрезвычайных ситуациях</td><td>3 г. 10 мес.</td><td>Очная</td></tr>
+                    <tr><td>38.02.01</td><td class="text-left">Экономика и бухгалтерский учет</td><td>1 г. 10 мес.</td><td>Заочная</td></tr>
+                    <tr><td>10.02.04</td><td class="text-left">Информационная безопасность телеком. систем</td><td>2 г. 10 мес.</td><td>Очная</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="documents" class="tab-content">
+        <h2>Документы для поступления</h2>
+        <ul>
+            <li>Документ, удостоверяющий личность и гражданство оригинал + копия</li>
+            <li>Документ об образовании и (или) о квалификации оригинал + копия</li>
+            <li>Актуальные результаты медицинского осмотра</li>
+            <li>Фотографии 6 шт., размер 3×4 см, матовые</li>
+            <li>Свидетельство ИНН копия</li>
+            <li>СНИЛС копия страхового свидетельства пенсионного страхования (при наличии)</li>
+            <li>Приписное свидетельство (военный билет)копия (при наличии)</li>
+        </ul>
+    </div>
+
+    <div id="deadlines" class="tab-content">
+        <h2>Сроки приема документов</h2>
+        <div class="contact-card">
+            <p>Начало приема: <strong>20 июня</strong></p>
+            <p>Окончание приема (очно): <strong>15 августа</strong></p>
+            <p>Окончание приема (заочно): <strong>15 августа</strong></p>
+            <p style="color: #d35400; font-size: 13px; margin-top: 10px;"><i>* При наличии свободных мест прием продлевается до 25 сентября.</i></p>
+        </div>
+    </div>
+
+    <div id="contacts" class="tab-content">
+        <h2>Контактная информация</h2>
+        <div class="contact-card">
+            <strong>Адрес:</strong> ДНР, г. Горловка, ул. Гагарина, 40<br>
+            <strong>Телефон:</strong> +7 949 338-27-23<br>
+            <strong>E-mail:</strong> git.gtdonnu@mail.ru<br>
+            <strong>ВКонтакте:</strong> <a href="https://vk.com/club205397822" target="_blank">vk.com/club205397822</a>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    &copy; 1877 - 2026 ГТ (ф) ФГБОУ ВО «ДонГУ»
+</footer>
+
+<script>
+    function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = "none";
+            tabcontent[i].classList.remove("active");
+        }
+        tablinks = document.getElementsByClassName("tab-button");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].classList.remove("active");
+        }
+        document.getElementById(tabName).style.display = "block";
+        evt.currentTarget.classList.add("active");
+    }
+</script>
+
+</body>
+</html>
